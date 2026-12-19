@@ -23,6 +23,18 @@ const nextConfig = {
       },
     ],
   },
+  async rewrites() {
+    // Static Jeddah City of Arts copy lives in public/jeddah-city-of-arts/ and is served at
+    // /jeddah/. beforeFiles runs ahead of the dynamic [city] route, which would otherwise
+    // capture the "jeddah" segment (and any single-segment slug) before public files.
+    return {
+      beforeFiles: [
+        { source: "/jeddah", destination: "/jeddah-city-of-arts/index.html" },
+        { source: "/jeddah/", destination: "/jeddah-city-of-arts/index.html" },
+        { source: "/jeddah/:path*", destination: "/jeddah-city-of-arts/:path*" },
+      ],
+    };
+  },
   async redirects() {
     // Legacy URLs of the cancelled owner-advisor / contractor-matching service now land on the
     // home page instead of pages that still promise that service. (/listing, /directory -> /pro
@@ -30,7 +42,8 @@ const nextConfig = {
     // Ruwaq v2 («ممثّل المالك»): retire directory/tours/off-plan surfaces that
     // contradict the owner-side positioning. Temporary (302) so they can return
     // once real, vetted network members exist.
-    const cities = ["jeddah", "makkah", "madinah"];
+    // "jeddah" is excluded: /jeddah/ now hosts the static Jeddah City of Arts page via rewrites() below.
+    const cities = ["makkah", "madinah"];
     const v2 = [
       { source: "/request-quote", destination: "/", permanent: false },
       { source: "/how-we-match", destination: "/", permanent: false },

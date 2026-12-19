@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Bicycle Sculpture Online | Jeddah, City of Arts</title>
+<meta name="description" content="The bicycle sculpture in Jeddah: an interactive 3D viewer with six doors telling its story and location, part of the Jeddah, City of Arts proposal to the Jeddah Municipality.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=navfit1">
+<link rel="stylesheet" href="sculpture.css?v=split13">
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+
+<section class="stage" id="stage">
+<header class="site">
+  <div class="wrap hbar">
+    <img class="ghlogo" src="assets/gh.png" alt="Graphics House" width="600" height="278">
+    <span class="brand">Jeddah, City of Arts</span>
+    <span class="sp"></span>
+    <img class="amanah" src="assets/amanah.png" alt="Jeddah Municipality" width="414" height="231">
+    <a class="langswitch" href="sculpture.html" lang="ar">عربي</a>
+  </div>
+  <nav class="mainnav" aria-label="Main navigation"><a href="en.html">Home</a><a href="#stage">Sculptures</a><a href="en.html#map">Map</a><a href="#story">Our story<span class="soon-tag">Under development</span></a><a href="en.html#contact">Contact</a></nav>
+  </div>
+</header>
+  <div class="stagemain">
+    <aside class="infopanel">
+      <div class="paneldefault">
+        <div class="stage-title">
+          <p class="k2">One sculpture page: viewer, story, location</p>
+          <h1 class="cinetitle">The Bicycle Sculpture</h1>
+          <p class="lead cinedef">A giant bicycle sculpture standing on the Jeddah Corniche. On this page you turn it with your finger and open the six doors of its story from the numbered markers on its frame.</p>
+        </div>
+      </div>
+      <article class="doorpanel" id="doorPanel" aria-live="polite">
+        <button type="button" class="doorclose" id="doorClose" aria-label="Close panel">×</button>
+        <span class="num" id="doorNum">1</span>
+        <h3 id="doorTitle">The artist and designer</h3>
+        <p id="doorBody">The artist's name and the date this sculpture was made do not appear on this page until they are documented. The artist and year of making will be completed from Municipality records in the inventory workshop. This marker points to the handlebar of the sculpture as it appears in the real photo.</p>
+        <p id="doorExtra"></p>
+      </article>
+    </aside>
+    <div class="stageview">
+      <div class="filmlayer" id="filmLayer">
+        <img class="filmposter" src="assets/video/cycle-film-poster.webp" alt="" width="1280" height="720">
+        <video class="filmv is-live" id="filmA" muted playsinline preload="auto" poster="assets/video/cycle-film-poster.webp" src="assets/video/cycle-return-loop.mp4"></video>
+        <video class="filmv" id="filmB" muted playsinline preload="none" data-src="assets/video/cycle-orbit-loop.mp4"></video>
+      </div>
+      <div class="viewerbox" id="viewerBox" role="application" aria-label="3D viewer of the bicycle sculpture. Drag to rotate and pinch to zoom.">
+          <img class="viewerposter" id="viewerPoster" src="assets/cycle-real.webp" alt="The bicycle sculpture in a real photo" width="1120" height="800">
+          <div class="viewerload" id="viewerLoad">Loading the 3D sculpture…</div>
+          <button type="button" class="hotspot" data-door="artist" style="display:none" aria-label="Door one: the artist and designer"><span>1</span></button>
+          <button type="button" class="hotspot" data-door="idea" style="display:none" aria-label="Door two: the idea and inspiration"><span>2</span></button>
+          <button type="button" class="hotspot" data-door="journey" style="display:none" aria-label="Door three: the making journey"><span>3</span></button>
+          <button type="button" class="hotspot" data-door="history" style="display:none" aria-label="Door four: history and memory"><span>4</span></button>
+          <button type="button" class="hotspot" data-door="location" style="display:none" aria-label="Door five: location"><span>5</span></button>
+          <button type="button" class="hotspot" data-door="reality" style="display:none" aria-label="Door six: the sculpture in reality"><span>6</span></button>
+      </div>
+      <div class="viewertools">
+        <button type="button" class="toolbtn" id="resetView">Reset the view</button>
+        <span class="viewerhint">Drag to rotate, pinch to zoom. The numbered markers on the sculpture open the doors of its story.</span>
+      </div>
+    </div>
+  </div>
+  <div class="secondmenu">
+    <div class="doorrail" role="group" aria-label="Sculpture story doors">
+      <button type="button" class="doorbtn railbtn active" aria-pressed="true" data-door="artist" aria-label="Door 1: The artist and designer" title="The artist and designer"><span class="n">1</span><span class="lbl">The artist and designer</span></button>
+      <button type="button" class="doorbtn railbtn" aria-pressed="false" data-door="idea" aria-label="Door 2: The idea and inspiration" title="The idea and inspiration"><span class="n">2</span><span class="lbl">The idea and inspiration</span></button>
+      <button type="button" class="doorbtn railbtn" aria-pressed="false" data-door="journey" aria-label="Door 3: The making journey" title="The making journey"><span class="n">3</span><span class="lbl">The making journey</span></button>
+      <button type="button" class="doorbtn railbtn" aria-pressed="false" data-door="history" aria-label="Door 4: History and memory" title="History and memory"><span class="n">4</span><span class="lbl">History and memory</span></button>
+      <button type="button" class="doorbtn railbtn" aria-pressed="false" data-door="location" aria-label="Door 5: Location" title="Location"><span class="n">5</span><span class="lbl">Location</span></button>
+      <button type="button" class="doorbtn railbtn" aria-pressed="false" data-door="reality" aria-label="Door 6: The sculpture in reality" title="The sculpture in reality"><span class="n">6</span><span class="lbl">The sculpture in reality</span></button>
+    </div>
+    <button type="button" class="toolbtn modebtn" id="modeToggle" aria-pressed="false">Rotate the sculpture yourself</button>
+  </div>
+</section>
+
+<section class="block sculptmain">
+  <div class="wrap">
+    <p class="honestynote"><b>The online model is an approximate representation for demonstration.</b> It was built from a real photo of the sculpture and is not a measurement approved by the Municipality.</p>
+
+    <div class="mediagrid" id="story">
+      <section class="mediabox" id="video">
+        <p class="k2">The sculpture in reality</p>
+        <h3>Watch the sculpture at its site</h3>
+        <p>A short film from the real site that accompanies the 3D viewer on this page.</p>
+        <button type="button" class="watchbtn" disabled>Watch the sculpture at its site</button>
+        <p class="soon">This film will be produced after the scope is approved and filming permits are issued. No generated substitute is shown on this page.</p>
+      </section>
+
+      <section class="mediabox" id="listen">
+        <p class="k2">Listen to the story</p>
+        <h3>The sculpture story, narrated</h3>
+        <p>A voice track that accompanies the visitor around the sculpture and at its site.</p>
+        <button type="button" class="watchbtn" disabled>Listen to the story</button>
+        <p class="soon">The voice track will be produced after the texts are approved by the Municipality. This section is ready in the page, waiting for that stage.</p>
+      </section>
+    </div>
+
+<section class="realphotos" id="story-photos">
+      <h3>The sculpture at its site as it is</h3>
+      <div class="photogrid">
+        <button type="button" class="phothumb" data-full="assets/cycle-side-reference.jpg" data-cap="A real photo of the sculpture at its site on the Jeddah Corniche." aria-label="Enlarge photo: a real photo of the sculpture at its site on the Jeddah Corniche"><img src="assets/cycle-side-reference.jpg" width="1100" height="786" loading="lazy" decoding="async" alt="The bicycle sculpture at its site on the Jeddah Corniche, a real photo"></button>
+        <button type="button" class="phothumb" data-full="assets/cycle-real.webp" data-cap="A real photo of the sculpture at its site on the Jeddah Corniche." aria-label="Enlarge photo: a real photo of the sculpture at its site on the Jeddah Corniche"><img src="assets/cycle-real.webp" width="560" height="400" loading="lazy" decoding="async" alt="The bicycle sculpture at its site on the Jeddah Corniche from farther away, a real photo"></button>
+      </div>
+      <p class="photocap">A real photo of the sculpture at its site on the Jeddah Corniche.</p>
+    </section>
+
+    <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged photo">
+      <button type="button" class="lbclose" id="lbClose" aria-label="Close photo">×</button>
+      <div class="lbframe" id="lbFrame"><img id="lbImg" src="" alt=""></div>
+      <p class="lbcap" id="lbCap"></p>
+    </div>
+
+    <p class="backline"><a href="en.html">Back to the Jeddah sculptures map</a></p>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="fline">
+    <img class="ghlogo" src="assets/gh.png" alt="Graphics House" width="600" height="278">
+    <p>Jeddah, City of Arts: a proposal from Graphics House to the Jeddah Municipality.</p>
+    <p class="honesty">A preliminary sample page for presentation, not a delivered product. Final content and data are subject to approval by the Jeddah Municipality.</p>
+  </div>
+</footer>
+
+<script src="sculpture.js?v=split5"></script>
+</body>
+</html>

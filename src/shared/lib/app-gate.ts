@@ -70,6 +70,7 @@ export function isPublicAppPath(pathname: string): boolean {
     "/specialists",
     "/glossary",
     "/atlas",
+    "/jeddah",
     "/quote",
     "/charter",
     "/check",
