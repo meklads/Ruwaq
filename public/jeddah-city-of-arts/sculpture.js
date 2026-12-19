@@ -186,7 +186,7 @@
       scene.add(new THREE.HemisphereLight(0xcfe0e8,0xe2d2ae,0.42));
 
       envCars=[];
-      new GLTFLoader().load("assets/jeddah_cycle_environment.glb",function(gltf){
+      new GLTFLoader().load("/jeddah-city-of-arts/assets/jeddah_cycle_environment.glb",function(gltf){
         var env=gltf.scene;
         var drop={"plaza_ground":1,"sea_surface":1,"sea_edge_strip":1};
         var toCut=[];
@@ -216,7 +216,7 @@
         });
       },undefined,function(){failMsg();});
 
-      new GLTFLoader().load("assets/jeddah_cycle_sculpture.glb",function(gltf){
+      new GLTFLoader().load("/jeddah-city-of-arts/assets/jeddah_cycle_sculpture.glb",function(gltf){
         var model=gltf.scene;
         model.traverse(function(o){
           if(o.isMesh){
