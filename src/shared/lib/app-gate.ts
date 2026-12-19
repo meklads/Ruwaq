@@ -105,7 +105,10 @@ export function isPublicApiPath(pathname: string): boolean {
 }
 
 export function isGateEnabled(): boolean {
-  return Boolean(process.env.APP_GATE_PASSWORD?.trim());
+  // Owner decision 2026-12-19: site is public; pre-launch Basic Auth gate
+  // disabled for the whole site. Gate code below is kept for easy re-enable
+  // (restore the APP_GATE_PASSWORD check here).
+  return false;
 }
 
 /** Default false — marketing public; only app routes gated when password is set. */
