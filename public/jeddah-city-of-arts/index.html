@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Kufi+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/jeddah-city-of-arts/style.css?v=navfit1">
+<link rel="stylesheet" href="/jeddah-city-of-arts/style.css?v=present2">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
 
@@ -18,7 +19,7 @@
     <span class="brand">جدة مدينة الفنون</span>
     <span class="sp"></span>
     <img class="amanah" src="/jeddah-city-of-arts/assets/amanah.png" alt="أمانة محافظة جدة" width="414" height="231">
-    <a class="langswitch" href="/jeddah-city-of-arts/en.html" lang="en">EN</a>
+    <a class="langswitch" href="en.html" lang="en">EN</a>
   </div>
   <nav class="mainnav" aria-label="التنقل الرئيسي"><a href="#top">الرئيسية</a><a href="/jeddah-city-of-arts/sculpture.html">المجسمات</a><a href="#map">الخريطة</a><a href="#ourwork">قصتنا</a><a href="#contact">تواصل</a></nav>
   </div>
@@ -31,6 +32,7 @@
       <h1>جدة مدينة الفنون</h1>
       <p class="sub">منصة رقمية تفاعلية تروي قصة كل مجسم في ميادين جدة، وتفتحها للسكان والزوار والمدارس.</p>
       <p><span class="recipient">عرض مقدَّم إلى أمانة محافظة جدة</span></p>
+      <p><a class="presentbtn" href="#present">وضع العرض</a></p>
       <div class="chips" aria-label="مكونات المرحلة الأولى">
         <span class="chip hot">المرحلة الأولى</span>
         <span class="chip">الخريطة</span>
@@ -58,6 +60,7 @@
     <div class="mapgrid">
       <div>
         <div class="mapframe" role="group" aria-label="خريطة تصورية لمدينة جدة بعلامات المجسمات">
+          <div class="map3d" aria-hidden="true"><canvas id="map3dCanvas"></canvas></div>
           <svg viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
             <defs>
               <linearGradient id="sea" x1="0" y1="0" x2="1" y2="0">
@@ -121,6 +124,58 @@
   </div>
 </section>
 
+<section class="block presentslide" id="pFilm">
+  <div class="wrap">
+    <div class="pfilmframe">
+      <div class="filmlayer" id="pFilmLayer">
+        <img class="filmposter" src="/jeddah-city-of-arts/assets/video/cycle-film-poster.webp" alt="" width="1280" height="720">
+        <video class="filmv is-live" id="pFilmA" muted playsinline preload="none" poster="/jeddah-city-of-arts/assets/video/cycle-film-poster.webp" data-src="/jeddah-city-of-arts/assets/video/cycle-return-loop.mp4"></video>
+        <video class="filmv" id="pFilmB" muted playsinline preload="none" data-src="/jeddah-city-of-arts/assets/video/cycle-orbit-loop.mp4"></video>
+      </div>
+    </div>
+    <p class="sculptlink" style="margin-top:1rem"><a href="/jeddah-city-of-arts/sculpture.html" style="font-weight:700">مجسم الدراجة: افتح عارضه ثلاثي الأبعاد وصفحة قصته الكاملة</a></p>
+  </div>
+</section>
+
+<section class="block presentslide" id="pDoors">
+  <div class="wrap">
+    <div class="pdoornav" role="group" aria-label="أبواب قصة المجسم">
+      <button type="button" class="pdoorbtn active" data-pdoor="artist" aria-pressed="true" aria-label="الباب الأول: الفنان والمصمم"><span class="n">1</span>الفنان والمصمم</button>
+      <button type="button" class="pdoorbtn" data-pdoor="idea" aria-pressed="false" aria-label="الباب الثاني: الفكرة والإلهام"><span class="n">2</span>الفكرة والإلهام</button>
+      <button type="button" class="pdoorbtn" data-pdoor="journey" aria-pressed="false" aria-label="الباب الثالث: رحلة الإنشاء"><span class="n">3</span>رحلة الإنشاء</button>
+      <button type="button" class="pdoorbtn" data-pdoor="history" aria-pressed="false" aria-label="الباب الرابع: التاريخ والذاكرة"><span class="n">4</span>التاريخ والذاكرة</button>
+      <button type="button" class="pdoorbtn" data-pdoor="location" aria-pressed="false" aria-label="الباب الخامس: الموقع والمكان"><span class="n">5</span>الموقع والمكان</button>
+      <button type="button" class="pdoorbtn" data-pdoor="reality" aria-pressed="false" aria-label="الباب السادس: المجسّم في الواقع"><span class="n">6</span>المجسّم في الواقع</button>
+    </div>
+    <div class="pdoorgird">
+      <article class="pdoortextblock active" data-block="artist">
+        <h3><span class="n">1</span>الفنان والمصمم</h3>
+        <p>اسم الفنان وتاريخ تنفيذ المجسم لا يظهران في هذه الصفحة قبل توثيقهما. تُستكمل بيانات الفنان وسنة التنفيذ من سجلات الأمانة في ورشة الحصر. تشير هذه العلامة إلى مقود المجسم كما يظهر في الصورة الحقيقية.</p>
+      </article>
+      <article class="pdoortextblock" data-block="idea">
+        <h3><span class="n">2</span>الفكرة والإلهام</h3>
+        <p>الفكرة التي قام عليها المجسم تُستكمل من سجلات الأمانة في ورشة الحصر. ما يظهر في الصورة الحقيقية هو هيكل دراجة ضخم بأنابيب وعجلتين معدنيتين. تشير هذه العلامة إلى الأنبوب العلوي للإطار.</p>
+      </article>
+      <article class="pdoortextblock" data-block="journey">
+        <h3><span class="n">3</span>رحلة الإنشاء</h3>
+        <p>رحلة المجسم من التصميم والتنفيذ إلى التركيب في موقعه تُستكمل من سجلات الأمانة في ورشة الحصر. تشير هذه العلامة إلى صحن السلسلة ونقطة الدواسات في وسط الهيكل.</p>
+      </article>
+      <article class="pdoortextblock" data-block="history">
+        <h3><span class="n">4</span>التاريخ والذاكرة</h3>
+        <p>تاريخ المجسّم وذاكرته في المدينة يُستكملان من سجلات الأمانة في ورشة الحصر. تشير هذه العلامة إلى الشبك الخلفي فوق العجلة الخلفية، وهو جزء ثابت من الهيكل في الصورة الحقيقية.</p>
+      </article>
+      <article class="pdoortextblock" data-block="location">
+        <h3><span class="n">5</span>الموقع والمكان</h3>
+        <p>المجسم قائم على كورنيش جدة. الموقع الدقيق المعتمد يُثبت مع الأمانة في ورشة الحصر. تشير هذه العلامة إلى مقدمة قاعدة المجسم.</p>
+      </article>
+      <article class="pdoortextblock" data-block="reality">
+        <h3><span class="n">6</span>المجسّم في الواقع</h3>
+        <p>فيلم المجسم في موقعه جزء من هذه الصفحة، ويُنتج بعد اعتماد النطاق وتصاريح التصوير. تشير هذه العلامة إلى محور العجلة الأمامية.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="block ourwork" id="ourwork">
   <div class="wrap">
     <p class="k2">من أعمالنا</p>
@@ -158,6 +213,22 @@
     <p class="honesty">صفحة نموذجية أولية لأغراض العرض، وليست منتجًا منفذًا. المحتوى والبيانات النهائية باعتماد أمانة محافظة جدة.</p>
   </div>
 </footer>
+
+<div class="presentbar">
+  <button type="button" class="pbbtn" id="pbHome" aria-label="الرئيسية"><svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20h-6v-6h-6v6H3z"/></svg></button>
+  <button type="button" class="pbbtn" id="pbPrev" aria-label="السابق"><svg class="flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 8 12l6.5 7"/></svg></button>
+  <div class="pbthumbs" role="group">
+    <button type="button" class="pbthumb active" data-slide="0"><img src="/jeddah-city-of-arts/assets/hero-corniche.webp" alt="" width="112" height="72" loading="lazy" decoding="async"><span>الرئيسية</span></button>
+    <button type="button" class="pbthumb" data-slide="1"><img src="/jeddah-city-of-arts/assets/cycle-side-reference.jpg" alt="" width="112" height="72" loading="lazy" decoding="async"><span>الخريطة</span></button>
+    <button type="button" class="pbthumb" data-slide="2"><img src="/jeddah-city-of-arts/assets/video/cycle-film-poster.webp" alt="" width="112" height="72" loading="lazy" decoding="async"><span>المجسمات</span></button>
+    <button type="button" class="pbthumb" data-slide="3"><img src="/jeddah-city-of-arts/assets/kufi-real.webp" alt="" width="112" height="72" loading="lazy" decoding="async"><span>4</span></button>
+    <button type="button" class="pbthumb" data-slide="4"><img src="/jeddah-city-of-arts/assets/mwl-unit.webp" alt="" width="112" height="72" loading="lazy" decoding="async"><span>قصتنا</span></button>
+    <button type="button" class="pbthumb" data-slide="5"><img src="/jeddah-city-of-arts/assets/cycle-real.webp" alt="" width="112" height="72" loading="lazy" decoding="async"><span>تواصل</span></button>
+  </div>
+  <button type="button" class="pbbtn" id="pbNext" aria-label="التالي"><svg class="flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5 16 12l-6.5 7"/></svg></button>
+  <button type="button" class="pbbtn" id="pbFull" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+  <button type="button" class="pbexit" id="pbExit">إنهاء العرض</button>
+</div>
 
 <script src="/jeddah-city-of-arts/script.js"></script>
 </body>
