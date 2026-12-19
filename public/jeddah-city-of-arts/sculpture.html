@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>مجسم الدراجة في الواقع الرقمي | جدة مدينة الفنون</title>
+<meta name="description" content="صفحة مجسم الدراجة في جدة: عارض ثلاثي الأبعاد تفاعلي بستة أبواب تروي قصته وموقعه، ضمن مشروع جدة مدينة الفنون المقدم إلى أمانة محافظة جدة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Kufi+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=navfit1">
+<link rel="stylesheet" href="sculpture.css?v=split13">
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+
+<section class="stage" id="stage">
+<header class="site">
+  <div class="wrap hbar">
+    <img class="ghlogo" src="assets/gh.png" alt="Graphics House" width="600" height="278">
+    <span class="brand">جدة مدينة الفنون</span>
+    <span class="sp"></span>
+    <img class="amanah" src="assets/amanah.png" alt="أمانة محافظة جدة" width="414" height="231">
+    <a class="langswitch" href="sculpture-en.html" lang="en">EN</a>
+  </div>
+  <nav class="mainnav" aria-label="التنقل الرئيسي"><a href="index.html">الرئيسية</a><a href="#stage">المجسمات</a><a href="index.html#map">الخريطة</a><a href="#story">قصتنا<span class="soon-tag">قيد التأسيس</span></a><a href="index.html#contact">تواصل</a></nav>
+  </div>
+</header>
+  <div class="stagemain">
+    <aside class="infopanel">
+      <div class="paneldefault">
+        <div class="stage-title">
+          <p class="k2">صفحة مجسّم واحدة: عارض وقصة وموقع</p>
+          <h1 class="cinetitle">مجسم الدراجة</h1>
+          <p class="lead cinedef">مجسم دراجة عملاق قائم على كورنيش جدة. في هذه الصفحة تدوّره بلمسك، وتفتح أبواب قصته الستة من العلامات المرقمة على جسمه.</p>
+        </div>
+      </div>
+      <article class="doorpanel" id="doorPanel" aria-live="polite">
+        <button type="button" class="doorclose" id="doorClose" aria-label="إغلاق اللوحة">×</button>
+        <span class="num" id="doorNum">1</span>
+        <h3 id="doorTitle">الفنان والمصمم</h3>
+        <p id="doorBody">اسم الفنان وتاريخ تنفيذ المجسم لا يظهران في هذه الصفحة قبل توثيقهما. تُستكمل بيانات الفنان وسنة التنفيذ من سجلات الأمانة في ورشة الحصر. تشير هذه العلامة إلى مقود المجسم كما يظهر في الصورة الحقيقية.</p>
+        <p id="doorExtra"></p>
+      </article>
+    </aside>
+    <div class="stageview">
+      <div class="filmlayer" id="filmLayer">
+        <img class="filmposter" src="assets/video/cycle-film-poster.webp" alt="" width="1280" height="720">
+        <video class="filmv is-live" id="filmA" muted playsinline preload="auto" poster="assets/video/cycle-film-poster.webp" src="assets/video/cycle-return-loop.mp4"></video>
+        <video class="filmv" id="filmB" muted playsinline preload="none" data-src="assets/video/cycle-orbit-loop.mp4"></video>
+      </div>
+      <div class="viewerbox" id="viewerBox" role="application" aria-label="عارض ثلاثي الأبعاد لمجسم الدراجة. اسحب للتدوير وقرّب بإصبعين للتكبير.">
+          <img class="viewerposter" id="viewerPoster" src="assets/cycle-real.webp" alt="مجسم الدراجة كما يظهر في صورة حقيقية" width="1120" height="800">
+          <div class="viewerload" id="viewerLoad">جارٍ تحميل المجسم ثلاثي الأبعاد…</div>
+          <button type="button" class="hotspot" data-door="artist" style="display:none" aria-label="الباب الأول: الفنان والمصمم"><span>1</span></button>
+          <button type="button" class="hotspot" data-door="idea" style="display:none" aria-label="الباب الثاني: الفكرة والإلهام"><span>2</span></button>
+          <button type="button" class="hotspot" data-door="journey" style="display:none" aria-label="الباب الثالث: رحلة الإنشاء"><span>3</span></button>
+          <button type="button" class="hotspot" data-door="history" style="display:none" aria-label="الباب الرابع: التاريخ والذاكرة"><span>4</span></button>
+          <button type="button" class="hotspot" data-door="location" style="display:none" aria-label="الباب الخامس: الموقع والمكان"><span>5</span></button>
+          <button type="button" class="hotspot" data-door="reality" style="display:none" aria-label="الباب السادس: المجسم في الواقع"><span>6</span></button>
+      </div>
+      <div class="viewertools">
+        <button type="button" class="toolbtn" id="resetView">إعادة العرض من البداية</button>
+        <span class="viewerhint">اسحب للتدوير، وقرّب بإصبعين للتكبير، والأزرار المرقمة فوق المجسم تفتح أبواب قصته.</span>
+      </div>
+    </div>
+  </div>
+  <div class="secondmenu">
+    <div class="doorrail" role="group" aria-label="أبواب قصة المجسم">
+      <button type="button" class="doorbtn railbtn active" aria-pressed="true" data-door="artist" aria-label="الباب الأول: الفنان والمصمم" title="الفنان والمصمم"><span class="n">1</span><span class="lbl">الفنان والمصمم</span></button>
+      <button type="button" class="doorbtn railbtn" aria-pressed="false" data-door="idea" aria-label="الباب الثاني: الفكرة والإلهام" title="الفكرة والإلهام"><span class="n">2</span><span class="lbl">الفكرة والإلهام</span></button>
+      <button type="button" class="doorbtn railbtn" aria-pressed="false" data-door="journey" aria-label="الباب الثالث: رحلة الإنشاء" title="رحلة الإنشاء"><span class="n">3</span><span class="lbl">رحلة الإنشاء</span></button>
+      <button type="button" class="doorbtn railbtn" aria-pressed="false" data-door="history" aria-label="الباب الرابع: التاريخ والذاكرة" title="التاريخ والذاكرة"><span class="n">4</span><span class="lbl">التاريخ والذاكرة</span></button>
+      <button type="button" class="doorbtn railbtn" aria-pressed="false" data-door="location" aria-label="الباب الخامس: الموقع والمكان" title="الموقع والمكان"><span class="n">5</span><span class="lbl">الموقع والمكان</span></button>
+      <button type="button" class="doorbtn railbtn" aria-pressed="false" data-door="reality" aria-label="الباب السادس: المجسم في الواقع" title="المجسم في الواقع"><span class="n">6</span><span class="lbl">المجسم في الواقع</span></button>
+    </div>
+    <button type="button" class="toolbtn modebtn" id="modeToggle" aria-pressed="false">دوّر المجسّم بنفسك</button>
+  </div>
+</section>
+
+<section class="block sculptmain">
+  <div class="wrap">
+    <p class="honestynote"><b>النموذج الرقمي تمثيل تقريبي لأغراض العرض.</b> بُني من صورة حقيقية للمجسم، وليس قياسًا هندسيًا معتمدًا من الأمانة.</p>
+
+    <div class="mediagrid" id="story">
+      <section class="mediabox" id="video">
+        <p class="k2">المجسم في الواقع</p>
+        <h3>شاهد المجسّم في موقعه</h3>
+        <p>فيلم قصير من الميدان الحقيقي يرافق العارض ثلاثي الأبعاد في هذه الصفحة.</p>
+        <button type="button" class="watchbtn" disabled>شاهد المجسّم في موقعه</button>
+        <p class="soon">يُنتج هذا الفيلم بعد اعتماد النطاق وتصاريح التصوير. لا يُعرض بديل مولّد عنه في هذه الصفحة.</p>
+      </section>
+
+      <section class="mediabox" id="listen">
+        <p class="k2">استمع للقصة</p>
+        <h3>قصة المجسم بصوت يُروى</h3>
+        <p>تعليق صوتي يرافق جولة الزائر حول المجسم وعلى موقعه.</p>
+        <button type="button" class="watchbtn" disabled>استمع للقصة</button>
+        <p class="soon">يُنتج التعليق الصوتي بعد اعتماد النصوص من الأمانة. هذا القسم مهيأ في الصفحة بانتظار تلك المرحلة.</p>
+      </section>
+    </div>
+
+<section class="realphotos" id="story-photos">
+      <h3>المجسّم في موقعه كما هو</h3>
+      <div class="photogrid">
+        <button type="button" class="phothumb" data-full="assets/cycle-side-reference.jpg" data-cap="صورة حقيقية للمجسّم في موقعه على كورنيش جدة." aria-label="تكبير الصورة: صورة حقيقية للمجسّم في موقعه على كورنيش جدة"><img src="assets/cycle-side-reference.jpg" width="1100" height="786" loading="lazy" decoding="async" alt="مجسم الدراجة في موقعه على كورنيش جدة، صورة حقيقية"></button>
+        <button type="button" class="phothumb" data-full="assets/cycle-real.webp" data-cap="صورة حقيقية للمجسّم في موقعه على كورنيش جدة." aria-label="تكبير الصورة: صورة حقيقية للمجسّم في موقعه على كورنيش جدة"><img src="assets/cycle-real.webp" width="560" height="400" loading="lazy" decoding="async" alt="مجسم الدراجة في موقعه على كورنيش جدة من مسافة أبعد، صورة حقيقية"></button>
+      </div>
+      <p class="photocap">صورة حقيقية للمجسّم في موقعه على كورنيش جدة.</p>
+    </section>
+
+    <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="صورة مكبرة">
+      <button type="button" class="lbclose" id="lbClose" aria-label="إغلاق الصورة">×</button>
+      <div class="lbframe" id="lbFrame"><img id="lbImg" src="" alt=""></div>
+      <p class="lbcap" id="lbCap"></p>
+    </div>
+
+    <p class="backline"><a href="index.html">العودة إلى خريطة مجسمات جدة</a></p>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="fline">
+    <img class="ghlogo" src="assets/gh.png" alt="Graphics House" width="600" height="278">
+    <p>جدة مدينة الفنون: مشروع مقترح من Graphics House إلى أمانة محافظة جدة.</p>
+    <p class="honesty">صفحة نموذجية أولية لأغراض العرض، وليست منتجًا منفذًا. المحتوى والبيانات النهائية باعتماد أمانة محافظة جدة.</p>
+  </div>
+</footer>
+
+<script src="sculpture.js?v=split5"></script>
+</body>
+</html>

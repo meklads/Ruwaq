@@ -1,0 +1,207 @@
+/* sculpture page: open stage over the v5 ivory identity (style.css) */
+
+/* floating slim header over the stage */
+header.site{position:fixed;top:0;inset-inline:0;z-index:40;background:linear-gradient(180deg,rgba(250,247,240,.94) 0%,rgba(250,247,240,.55) 72%,rgba(250,247,240,0) 100%);border-bottom:none;backdrop-filter:blur(6px)}
+header.site .hbar{padding-block:.3rem}
+header.site .hbar .ghlogo{height:32px}
+header.site .hbar .amanah{height:28px}
+header.site .hbar .brand{font-size:.95rem}
+
+/* full-bleed stage */
+.stage{position:relative;height:100dvh;min-height:540px;overflow:hidden;background:#DFE7E2}
+.viewerbox{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;touch-action:none}
+.viewerbox canvas{display:block;width:100%;height:100%;max-width:100%;transition:filter .5s ease}
+.stage.panel-open .viewerbox canvas{filter:brightness(.8) saturate(.92)}
+.viewerposter{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.viewerload{position:absolute;inset-inline-start:1rem;top:5.4rem;background:rgba(250,247,240,.92);border:1px solid var(--line);border-radius:.6rem;padding:.5rem .9rem;font-size:.92rem;color:var(--deep);z-index:4}
+
+/* title over the scene */
+.stage-title{position:absolute;top:5.6rem;inset-inline-start:1.25rem;z-index:6;max-width:min(560px,86vw);pointer-events:none}
+.stage-title .k2{color:#7a5c14;text-shadow:0 1px 8px rgba(253,250,242,.9)}
+.cinetitle{font-size:clamp(2.2rem,5.2vw,3.6rem);line-height:1.25;color:var(--deep);font-weight:700;margin-bottom:.4rem;text-shadow:0 1px 10px rgba(253,250,242,.85)}
+.cinedef{font-size:1.05rem;max-width:52ch;color:#33555c;margin-bottom:0;text-shadow:0 1px 8px rgba(253,250,242,.9)}
+
+/* markers on the sculpture */
+.hotspot{position:absolute;width:28px;height:28px;border-radius:50%;background:rgba(10,74,82,.88);color:#fff;border:1.5px solid rgba(255,255,255,.9);font-family:inherit;font-weight:700;font-size:.8rem;cursor:pointer;box-shadow:0 2px 8px rgba(10,74,82,.35);display:flex;align-items:center;justify-content:center;z-index:5;transform:translate(-50%,-50%);animation:hotpulse 2.6s ease-in-out infinite}
+.hotspot:hover{background:var(--teal)}
+.hotspot.active{background:var(--gold);color:#1d1503;animation:none}
+.hotspot.occluded{opacity:.15;pointer-events:none;animation:none}
+@keyframes hotpulse{0%,100%{box-shadow:0 0 0 0 rgba(184,146,58,.0),0 2px 8px rgba(10,74,82,.35)}50%{box-shadow:0 0 0 6px rgba(184,146,58,.18),0 2px 8px rgba(10,74,82,.35)}}
+@media (prefers-reduced-motion:reduce){.hotspot{animation:none}}
+
+/* one navigation system: slim glass rail */
+.doorrail{position:absolute;inset-inline-start:.9rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:.45rem;z-index:7}
+.railbtn{display:flex;align-items:center;gap:.45rem;width:auto;height:42px;padding:0 .8rem;border-radius:999px;background:rgba(8,52,60,.55);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.45);color:#fff;font-family:inherit;font-weight:700;font-size:.9rem;cursor:pointer;overflow:hidden}
+.railbtn .n{display:inline-flex;align-items:center;justify-content:center;min-width:1.55rem;height:1.55rem;border-radius:50%;background:rgba(255,255,255,.18);font-size:.85rem}
+.railbtn .lbl{display:inline;white-space:nowrap}
+.railbtn:hover{background:rgba(14,107,110,.75)}
+.railbtn.active{background:var(--gold);color:#1d1503;border-color:var(--gold)}
+.railbtn.active .n{background:rgba(29,21,3,.16)}
+
+/* glass door panel sliding over the scene edge */
+.doorpanel{--hide:translateX(105%);position:absolute;top:0;bottom:0;inset-inline-end:0;width:min(400px,92vw);padding:5.9rem 1.7rem 1.7rem;background:rgba(8,52,60,.8);backdrop-filter:blur(14px);color:#EAF4F2;border-inline-start:1px solid rgba(255,255,255,.28);transform:var(--hide);opacity:0;pointer-events:none;transition:transform .55s ease,opacity .55s ease;z-index:8;overflow-y:auto}
+[dir="rtl"] .doorpanel{--hide:translateX(-105%)}
+.doorpanel.show{transform:none;opacity:1;pointer-events:auto}
+.doorpanel .num{display:inline-flex;align-items:center;justify-content:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--gold);color:#1d1503;font-weight:700;margin-bottom:.7rem}
+.doorpanel h3{font-size:1.5rem;color:#fff;line-height:1.4;margin-bottom:.6rem}
+.doorpanel p{font-size:1.05rem;color:#DFEDE9}
+.doorpanel .doorlink{display:inline-block;margin-top:.7rem;font-weight:700;color:#F0D9A0}
+.doorclose{position:absolute;top:5.3rem;inset-inline-end:1rem;width:2.2rem;height:2.2rem;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);color:#fff;font-size:1.2rem;line-height:1;cursor:pointer;font-family:inherit}
+.doorclose:hover{background:rgba(255,255,255,.28)}
+
+/* tools as glass chips over the scene */
+.viewertools{position:absolute;inset-inline-end:1rem;bottom:1rem;z-index:7;display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;justify-content:flex-end;max-width:min(640px,92vw)}
+.toolbtn{font-family:inherit;font-size:.95rem;font-weight:600;background:rgba(250,247,240,.88);backdrop-filter:blur(8px);color:var(--deep);border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;cursor:pointer}
+.toolbtn:hover{border-color:var(--gold)}
+.viewerhint{font-size:.88rem;color:var(--deep);background:rgba(250,247,240,.78);backdrop-filter:blur(8px);border-radius:999px;padding:.3rem .9rem}
+
+/* hero film layer: the two approved clips looped with a one-second cross-dissolve */
+.filmlayer{position:absolute;inset:0;overflow:hidden;background:#B9CFD4}
+.filmposter,.filmv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.filmv{opacity:0;transition:opacity 1s linear}
+.filmv.is-live{opacity:1}
+.filmbadge{position:absolute;top:5.1rem;inset-inline-end:1rem;z-index:4;background:rgba(8,52,60,.55);backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:.3rem .8rem;font-size:.85rem;font-weight:700}
+.shade{position:absolute;pointer-events:none;z-index:3}
+.shade-side{inset-inline-start:0;top:0;bottom:0;width:min(320px,38vw);background:linear-gradient(90deg,transparent,rgba(6,24,28,.42))}
+[dir="ltr"] .shade-side{background:linear-gradient(90deg,rgba(6,24,28,.42),transparent)}
+.shade-bottom{inset-inline:0;bottom:0;height:26vh;background:linear-gradient(180deg,transparent,rgba(6,24,28,.38))}
+.stage:not(.mode-3d) .viewerbox{visibility:hidden}
+.stage:not(.mode-3d) .viewertools{display:none}
+.stage:not(.mode-3d) .hotspot{display:none!important}
+.stage.mode-3d .filmlayer{display:none}
+.modebtn{position:absolute;bottom:1rem;inset-inline-end:1rem;z-index:7}
+.stage.mode-3d .modebtn{bottom:3.6rem}
+@media (prefers-reduced-motion:reduce){.filmv{transition:none}}
+
+/* below the stage */
+.sculptmain{padding-top:2rem}
+.honestynote{background:var(--mist);border:1px solid var(--line);border-radius:.7rem;padding:.7rem 1rem;font-size:.95rem;color:var(--sub)}
+.honestynote b{color:var(--deep)}
+.mediagrid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem}
+.mediagrid>*{min-width:0}
+.mediabox{background:var(--white);border:1px dashed var(--gold);border-radius:1rem;padding:1.4rem}
+.mediabox h3{font-size:1.3rem;color:var(--deep);margin-bottom:.4rem}
+.mediabox p{color:var(--sub)}
+.watchbtn{font-family:inherit;font-size:1rem;font-weight:700;background:var(--mist);color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:.6rem 1.4rem;margin-top:1rem;cursor:not-allowed}
+.mediabox .soon{margin-top:.8rem;font-size:.95rem}
+.backline{margin-top:2rem}
+.sculptlink{margin-top:1rem}
+.sculptlink a{font-weight:700}
+
+@media (max-width:900px){
+  .mediagrid{grid-template-columns:1fr}
+  .stage{min-height:0}
+  .hotspot{width:26px;height:26px;font-size:.75rem}
+  .stage-title{top:6.1rem;inset-inline-start:1rem;max-width:88vw}
+  .cinetitle{font-size:clamp(1.9rem,9vw,2.6rem)}
+  .cinedef{font-size:.98rem}
+  .doorrail{inset-inline:0;top:auto;bottom:3.7rem;transform:none;flex-direction:row;flex-wrap:wrap;row-gap:.45rem;overflow:visible;padding:0 1rem}
+  .railbtn{width:auto;height:38px;flex:0 0 auto;padding:0 .8rem}
+  .railbtn .lbl{display:inline}
+  .filmbadge{top:auto;bottom:12.6rem}
+  .filmlayer{background:linear-gradient(180deg,#ACC7CF 0%,#D7E0D8 55%,#E4D2A8 100%)}
+  .filmposter,.filmv{object-fit:contain}
+  .stage-title{background:rgba(250,247,240,.74);backdrop-filter:blur(6px);border-radius:1rem;padding:.9rem 1rem}
+  .doorpanel{--hide:translateY(105%);top:auto;inset-inline:0;bottom:0;width:auto;max-height:54%;padding:2.6rem 1.4rem 1.4rem;border-top:1px solid rgba(255,255,255,.28);border-inline-start:none}
+  .doorclose{top:.7rem}
+  .viewertools{inset-inline:1rem;bottom:.7rem;justify-content:flex-start}
+  .viewerhint{display:none}
+}
+
+/* real photos + lightbox */
+.realphotos{margin-top:2.2rem}
+.realphotos h3{font-size:1.5rem;color:var(--deep);margin-bottom:.9rem}
+.photogrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.phothumb{font-family:inherit;background:none;border:none;padding:0;cursor:zoom-in;border-radius:.8rem}
+.phothumb img{width:100%;height:auto;border-radius:.8rem;border:1px solid var(--line);box-shadow:0 10px 26px rgba(8,63,70,.14)}
+.phothumb:hover img{border-color:var(--gold)}
+.photocap{font-size:.95rem;color:var(--sub);margin-top:.7rem}
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(4,26,30,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;padding:1rem}
+.lightbox[hidden]{display:none!important}
+.lbframe{overflow:auto;max-width:100%;max-height:82vh;border-radius:.6rem;cursor:zoom-in}
+.lbframe img{display:block;max-height:82vh;width:auto;max-width:100%;height:auto}
+.lbframe.zoomed{cursor:zoom-out}
+.lbframe.zoomed img{width:230%;max-width:none;max-height:none}
+.lbcap{color:#EAF4F2;font-size:1rem;text-align:center}
+.lbclose{position:absolute;top:1rem;inset-inline-end:1rem;width:2.6rem;height:2.6rem;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);color:#fff;font-size:1.4rem;line-height:1;cursor:pointer;font-family:inherit;z-index:2}
+.lbclose:hover{background:rgba(255,255,255,.28)}
+@media (max-width:560px){.photogrid{gap:.7rem}}
+
+@media (prefers-reduced-motion:reduce){
+  .doorpanel{transition:none}
+  .viewerbox canvas{transition:none}
+}
+
+/* split-screen distribution: three real rows, stage two thirds, info panel one third */
+header.site{position:relative;top:auto;inset-inline:auto;background:#FAF7F0;border-bottom:1px solid var(--line);backdrop-filter:none}
+.stage{display:flex;flex-direction:column;height:100dvh;min-height:0}
+.stagemain{flex:1;display:block;position:relative;min-height:0}
+.infopanel{position:absolute;top:1rem;bottom:1rem;inset-inline-start:1rem;width:min(33.333%,24rem);z-index:6;background:rgba(250,247,240,.62);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);border:1px solid rgba(255,255,255,.75);border-radius:18px;box-shadow:0 18px 50px rgba(8,52,60,.22);padding:1.5rem 1.4rem;overflow-y:auto}
+.paneldefault .stage-title{position:static;pointer-events:auto;max-width:none;background:transparent;padding:0}
+.paneldefault .stage-title .k2{text-shadow:none}
+.paneldefault .cinetitle{font-size:clamp(1.7rem,2.4vw,2.35rem);text-shadow:none}
+.paneldefault .cinedef{text-shadow:none;color:var(--sub)}
+.infopanel .doorrail{position:static;transform:none;margin-top:1.3rem;z-index:auto}
+.infopanel .railbtn{width:100%;height:44px}
+.stage.panel-open .paneldefault{display:none}
+.doorpanel{position:static;transform:none;opacity:1;pointer-events:auto;width:auto;padding:0;background:transparent;backdrop-filter:none;color:var(--deep);border:none;display:none;overflow:visible}
+.doorpanel.show{display:block}
+.doorpanel h3{color:var(--deep)}
+.doorpanel p{color:var(--sub)}
+.doorpanel .doorlink{color:var(--teal)}
+.doorclose{position:static;margin-bottom:1rem;background:rgba(8,52,60,.12);border:1px solid var(--line);color:var(--deep)}
+.doorclose:hover{background:rgba(8,52,60,.24)}
+.stageview{position:absolute;inset:0}
+.filmlayer{background:linear-gradient(180deg,#ACC7CF 0%,#D7E0D8 55%,#E4D2A8 100%)}
+.filmposter,.filmv{object-fit:contain}
+html[dir="rtl"] .filmposter,html[dir="rtl"] .filmv{object-position:16% 50%}
+html[dir="ltr"] .filmposter,html[dir="ltr"] .filmv{object-position:84% 50%}
+.secondmenu{flex:0 0 auto;display:flex;align-items:center;gap:1rem;padding:.6rem 1rem;background:var(--deep)}
+.secondmenu .modebtn{position:static;z-index:auto}
+.secondmenu .filmbadge{position:static;top:auto;inset-inline-end:auto}
+.viewerload{top:1rem}
+@media (max-width:900px){
+  .stageview{position:absolute;inset:0}
+  .infopanel{top:auto;bottom:.6rem;inset-inline-start:.6rem;inset-inline-end:.6rem;width:auto;max-height:54%;padding:1.1rem 1rem;border-radius:16px;background:rgba(250,247,240,.88);backdrop-filter:blur(14px) saturate(1.15);-webkit-backdrop-filter:blur(14px) saturate(1.15)}
+  .infopanel .doorrail{flex-direction:row;flex-wrap:wrap;row-gap:.45rem;margin-top:1rem}
+  .infopanel .railbtn{width:auto;height:38px}
+  .paneldefault .cinetitle{font-size:clamp(1.6rem,7vw,2rem)}
+  html[dir] .filmposter,html[dir] .filmv{object-position:50% 32%;transform:none}
+  .viewertools{bottom:.7rem}
+}
+
+/* owner redesign: pure white framed four-part block, film shrunk into a screen frame, door buttons in the bottom bar */
+body{background:#fff}
+.stage{background:#fff;padding:.85rem;gap:.8rem;box-sizing:border-box}
+header.site{background:#fff;border:1px solid rgba(8,52,60,.06);border-radius:16px;box-shadow:0 8px 30px rgba(8,52,60,.03);padding:.35rem .8rem}
+.stagemain{display:flex;gap:.8rem}
+.infopanel{position:static;flex:0 0 31%;max-width:23.5rem;width:auto;background:linear-gradient(180deg,#fff 0%,#F3F7F5 100%);backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid rgba(8,52,60,.06);border-radius:18px;box-shadow:0 12px 34px rgba(8,52,60,.04);padding:1.6rem 1.45rem}
+.infopanel{display:flex;flex-direction:column}
+.paneldefault{display:flex;flex-direction:column;justify-content:center;flex:1;min-height:0;box-sizing:border-box}
+.stageview{position:relative;inset:auto;flex:1;min-width:0;display:flex;padding:1.15rem;box-sizing:border-box;background:#3C4348;border:1px solid rgba(8,52,60,.06);border-radius:18px;box-shadow:0 12px 34px rgba(8,52,60,.08)}
+.filmlayer{position:relative;inset:auto;flex:1;min-width:0;border-radius:10px;border:1px solid rgba(255,255,255,.28);box-shadow:0 18px 50px rgba(0,0,0,.35);background:#26292D}
+.filmposter,.filmv{transform:scale(.92);transform-origin:center center}
+html[dir] .filmposter,html[dir] .filmv{object-position:50% 50%}
+.viewerbox{inset:1.15rem;width:auto;height:auto;border-radius:12px}
+.viewertools{bottom:1.9rem;inset-inline-end:1.9rem}
+.stageview .filmbadge{position:absolute;top:1.75rem;inset-inline-end:1.75rem;z-index:8}
+.secondmenu{background:#fff;border:1px solid rgba(8,52,60,.06);border-radius:16px;box-shadow:0 8px 30px rgba(8,52,60,.03);padding:.7rem .8rem;gap:.6rem}
+.secondmenu .doorrail{position:static;transform:none;display:flex;flex-direction:row;gap:.5rem;flex:1;margin:0}
+.secondmenu .railbtn{flex:1;min-width:0;width:auto;height:auto;min-height:48px;padding:0 .6rem;border-radius:14px;font-size:.82rem;line-height:1.25}
+.secondmenu .railbtn .n{flex:0 0 auto}
+.secondmenu .railbtn .lbl{white-space:normal;text-align:start;min-width:0}
+.secondmenu .modebtn{flex:0 0 auto}
+@media (max-width:900px){
+  .stage{padding:.55rem;gap:.55rem;height:auto;min-height:100dvh;overflow:visible}
+  .stagemain{flex-direction:column;gap:.55rem}
+  .stageview{flex:none;order:-1;height:34dvh;padding:.7rem}
+  .viewerbox{inset:.7rem}
+  .viewertools{bottom:1.15rem;inset-inline-end:1rem}
+  .infopanel{flex:none;min-height:0;max-width:none;width:auto;background:linear-gradient(180deg,#fff 0%,#F3F7F5 100%);padding:1.1rem 1.05rem}
+  html[dir] .filmposter,html[dir] .filmv{transform:scale(.9);object-position:50% 50%}
+  .secondmenu{flex-wrap:wrap;padding:.6rem}
+  .secondmenu .doorrail{flex:1 1 100%;flex-wrap:wrap}
+  .secondmenu .railbtn{flex:1 1 30%;width:auto;min-height:42px}
+  .secondmenu .modebtn{flex:1}
+  .stageview .filmbadge{top:1.15rem;bottom:auto;inset-inline-end:1.15rem}
+}
