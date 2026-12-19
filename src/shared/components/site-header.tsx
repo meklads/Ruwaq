@@ -29,6 +29,7 @@ export async function SiteHeader() {
             { href: "/specialists", label: nav.specialists, status: status(has.specialists) },
             { href: "/glossary", label: kn.glossary, status: status(getTerms().length > 0) },
             { href: "/atlas", label: kn.atlas, status: status(getStyles().length > 0) },
+            { href: "/jeddah-city-of-arts/", label: kn.jeddah, status: "available" },
           ]}
           links={[
             { href: "/proposals", label: c.nasaq },

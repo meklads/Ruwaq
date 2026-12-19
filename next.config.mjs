@@ -23,6 +23,18 @@ const nextConfig = {
       },
     ],
   },
+  async rewrites() {
+    // Static Jeddah City of Arts copy lives in public/jeddah-city-of-arts/ and is served at
+    // the same path. beforeFiles runs ahead of the dynamic [city] route, which would
+    // otherwise capture this single-segment slug (app 404) before public files.
+    return {
+      beforeFiles: [
+        { source: "/jeddah-city-of-arts", destination: "/jeddah-city-of-arts/index.html" },
+        { source: "/jeddah-city-of-arts/", destination: "/jeddah-city-of-arts/index.html" },
+        { source: "/jeddah-city-of-arts/:path*", destination: "/jeddah-city-of-arts/:path*" },
+      ],
+    };
+  },
   async redirects() {
     // Legacy URLs of the cancelled owner-advisor / contractor-matching service now land on the
     // home page instead of pages that still promise that service. (/listing, /directory -> /pro

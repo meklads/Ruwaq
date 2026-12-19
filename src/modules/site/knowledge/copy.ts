@@ -7,7 +7,7 @@ import { MAP_SOURCE, MAP_STYLES } from "./map-data";
 const MAP_STYLES_AR = MAP_STYLES.map((m) => m.ar);
 
 const ar = {
-  nav: { glossary: "المعجم", atlas: "أطلس العمارة" },
+  nav: { glossary: "المعجم", atlas: "أطلس العمارة", jeddah: "جده مدينة الفنون" },
   glossary: {
     title: "معجم العمارة والتطوير",
     lead: "شرح مبسط لمصطلحات الإظهار المعماري والمجسمات والتطوير العقاري، لكل مصطلح تعريف ومثال.",
@@ -65,7 +65,7 @@ const ar = {
 type K = typeof ar;
 
 const en: K = {
-  nav: { glossary: "Glossary", atlas: "Architecture atlas" },
+  nav: { glossary: "Glossary", atlas: "Architecture atlas", jeddah: "Jeddah, City of Arts" },
   glossary: {
     title: "Architecture and development glossary",
     lead: "Plain explanations of terms in architectural visualisation, scale models and real estate development, each with a definition and an example.",
