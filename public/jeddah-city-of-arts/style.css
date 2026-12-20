@@ -59,6 +59,11 @@ h2{font-size:clamp(1.7rem,3.5vw,2.5rem);line-height:1.35;color:var(--deep);font-
 .pin:hover{background:var(--teal)}
 .pin.active{background:var(--gold);color:#1d1503}
 .pin.active::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--gold);opacity:.7}
+.map3d{position:absolute;inset:0;display:none}
+.map3d canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.mapframe.is-3d{aspect-ratio:800/560}
+.mapframe.is-3d .map3d{display:block}
+.mapframe.is-3d>svg{display:none}
 .mapnote{display:flex;gap:.5rem;align-items:flex-start;background:var(--sky);border:1px solid var(--line);border-radius:.8rem;padding:.7rem 1rem;font-size:.95rem;color:var(--deep);margin-top:1rem}
 .mapnote b{color:var(--deep)}
 .grouplist{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
@@ -113,4 +118,67 @@ footer.site img.ghlogo{height:38px;width:auto;margin-bottom:.8rem;filter:brightn
   body{font-size:16px}
   .pin{width:38px;height:38px}
   .hbar .brand{font-size:.95rem}
+}
+.presentbtn{display:inline-flex;align-items:center;gap:.4rem;margin-top:.7rem;background:var(--gold);color:#1d1503;border-radius:999px;padding:.55rem 1.2rem;font-weight:700;text-decoration:none}
+.presentbtn:hover{background:var(--deep);color:#fff}
+.presentslide{display:none}
+.pfilmframe{background:#3C4348;border-radius:1rem;padding:.9rem;box-shadow:0 16px 40px rgba(10,74,82,.18)}
+.filmlayer{position:relative;width:100%;aspect-ratio:16/9;background:#26292D;border-radius:.45rem;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 18px 44px rgba(0,0,0,.35)}
+.filmposter,.filmv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.filmv{opacity:0;transition:opacity 1s ease;z-index:1}
+.filmv.is-live{opacity:1}
+.pdoornav{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.pdoorbtn{font-family:inherit;font-size:.95rem;font-weight:600;background:var(--white);color:var(--deep);border:1px solid var(--line);border-radius:999px;padding:.4rem .95rem;cursor:pointer}
+.pdoorbtn:hover{border-color:var(--gold)}
+.pdoorbtn.active{background:var(--deep);color:#fff;border-color:var(--deep)}
+.pdoorbtn .n{display:inline-flex;align-items:center;justify-content:center;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--gold);color:#1d1503;font-size:.85rem;margin-inline-end:.4rem}
+.pdoorgird{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.pdoortextblock{background:var(--mist);border:1px solid var(--line);border-radius:.9rem;padding:1rem 1.2rem}
+.pdoortextblock.active{background:var(--white);border-color:var(--gold);box-shadow:0 8px 22px rgba(8,63,70,.12)}
+.pdoortextblock h3{color:var(--deep);font-size:1.35rem;margin-bottom:.45rem;display:flex;align-items:center;gap:.55rem}
+.pdoortextblock h3 .n{display:inline-flex;align-items:center;justify-content:center;min-width:1.9rem;height:1.9rem;border-radius:50%;background:var(--gold);color:#1d1503;font-size:1rem;flex:0 0 auto}
+.pdoortextblock p{line-height:1.9;font-size:1.05rem}
+body.present-on #pDoors .pdoornav{position:sticky;top:-1.3rem;background:#FBF7EE;padding:1rem 0 .7rem;z-index:3}
+body.present-on .pdoortextblock h3{font-size:1.5rem}
+body.present-on .pdoortextblock p{font-size:1.12rem}
+body.present-on{overflow:hidden}
+body.present-on>header.site,body.present-on>footer.site{display:none}
+body.present-on .hero,body.present-on #map,body.present-on #pFilm,body.present-on #pDoors,body.present-on #ourwork,body.present-on #contact{position:fixed;inset:0;z-index:40;display:none;background:linear-gradient(160deg,#06282e,var(--deep) 55%,#0d4a52);padding:1.1rem .9rem 6.4rem;overflow:hidden}
+body.present-on .p-active{display:block;animation:pfade .35s ease}
+body.present-on #map.p-active,body.present-on #pFilm.p-active,body.present-on #pDoors.p-active,body.present-on #ourwork.p-active,body.present-on #contact.p-active{display:block}
+body.present-on .p-active>.wrap{background:#FBF7EE;border-radius:1.1rem;padding:1.3rem 1.5rem;max-height:100%;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+body.present-on #top>.wrap{background:transparent;box-shadow:none;overflow:visible}
+body.present-on #top .herofigure img{max-height:58vh;width:100%;object-fit:contain}
+body.present-on #pDoors>.wrap,body.present-on #contact>.wrap{min-height:100%;display:flex;flex-direction:column;justify-content:center}
+body.present-on .closing{color:var(--ink)}
+body.present-on .closing h2,body.present-on .closing .big{color:var(--deep)}
+body.present-on .closing p{color:var(--sub)}
+body.present-on #map .mapgrid{grid-template-columns:1.6fr 1fr}
+@keyframes pfade{from{opacity:0}to{opacity:1}}
+.presentbar{display:none}
+body.present-on .presentbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;align-items:center;gap:.5rem;padding:.55rem .7rem;background:rgba(6,40,46,.97);border-top:1px solid rgba(255,255,255,.16);overflow-x:auto}
+.pbbtn{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.pbbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pbbtn svg.fill{fill:currentColor;stroke:none}
+html[dir="rtl"] .flip{transform:scaleX(-1)}
+.pbbtn:disabled{opacity:.35;cursor:default}
+.pbthumbs{display:flex;gap:.4rem;flex:1 0 auto;justify-content:center;margin:0 auto}
+.pbthumb{flex:0 0 auto;width:76px;height:58px;border-radius:.55rem;overflow:hidden;border:2px solid transparent;background:#08323a;color:#fff;cursor:pointer;padding:0;display:flex;flex-direction:column;font-family:inherit}
+.pbthumb img{width:100%;height:36px;object-fit:cover;display:block}
+.pbthumb span{font-size:.68rem;line-height:1.6;padding:.05rem 0}
+.pbthumb.active{border-color:var(--gold)}
+.pbexit{flex:0 0 auto;background:var(--gold);color:#1d1503;border:0;border-radius:999px;padding:.6rem 1.1rem;font-weight:700;cursor:pointer;font-family:inherit;font-size:.95rem}
+@media (max-width:640px){
+  .pin{width:34px;height:34px;font-size:.85rem}
+  .pbthumb{width:62px}
+  body.present-on #map .mapgrid{grid-template-columns:1fr}
+  .pdoorgird{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  body.present-on .p-active{animation:none}
+  .filmv{transition:none}
+}
+@media print{
+  .presentbar,.presentslide{display:none!important}
+  body.present-on .hero,body.present-on #map,body.present-on #ourwork,body.present-on #contact{position:static;display:block;background:none;padding:0}
 }

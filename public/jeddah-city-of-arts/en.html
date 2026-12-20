@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Marcellus&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/jeddah-city-of-arts/style.css?v=navfit1">
+<link rel="stylesheet" href="/jeddah-city-of-arts/style.css?v=present2">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
 
@@ -31,6 +32,7 @@
       <h1>Jeddah City of Arts</h1>
       <p class="sub">An interactive digital platform that tells the story of every sculpture in Jeddah's squares, open to residents, visitors and schools.</p>
       <p><span class="recipient">Presented to Jeddah Municipality</span></p>
+      <p><a class="presentbtn" href="#present">Present</a></p>
       <div class="chips" aria-label="Phase one components">
         <span class="chip hot">Phase one</span>
         <span class="chip">Map</span>
@@ -58,6 +60,7 @@
     <div class="mapgrid">
       <div>
         <div class="mapframe" role="group" aria-label="Illustrative map of Jeddah with sculpture pins">
+          <div class="map3d" aria-hidden="true"><canvas id="map3dCanvas"></canvas></div>
           <svg viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
             <defs>
               <linearGradient id="sea" x1="0" y1="0" x2="1" y2="0">
@@ -121,6 +124,58 @@
   </div>
 </section>
 
+<section class="block presentslide" id="pFilm">
+  <div class="wrap">
+    <div class="pfilmframe">
+      <div class="filmlayer" id="pFilmLayer">
+        <img class="filmposter" src="/jeddah-city-of-arts/assets/video/cycle-film-poster.webp" alt="" width="1280" height="720">
+        <video class="filmv is-live" id="pFilmA" muted playsinline preload="none" poster="/jeddah-city-of-arts/assets/video/cycle-film-poster.webp" data-src="/jeddah-city-of-arts/assets/video/cycle-return-loop.mp4"></video>
+        <video class="filmv" id="pFilmB" muted playsinline preload="none" data-src="/jeddah-city-of-arts/assets/video/cycle-orbit-loop.mp4"></video>
+      </div>
+    </div>
+    <p class="sculptlink" style="margin-top:1rem"><a href="/jeddah-city-of-arts/sculpture-en.html" style="font-weight:700">The bicycle sculpture: open its 3D viewer and full story page</a></p>
+  </div>
+</section>
+
+<section class="block presentslide" id="pDoors">
+  <div class="wrap">
+    <div class="pdoornav" role="group" aria-label="Sculpture story doors">
+      <button type="button" class="pdoorbtn active" data-pdoor="artist" aria-pressed="true" aria-label="Door 1: The artist and designer"><span class="n">1</span>The artist and designer</button>
+      <button type="button" class="pdoorbtn" data-pdoor="idea" aria-pressed="false" aria-label="Door 2: The idea and inspiration"><span class="n">2</span>The idea and inspiration</button>
+      <button type="button" class="pdoorbtn" data-pdoor="journey" aria-pressed="false" aria-label="Door 3: The making journey"><span class="n">3</span>The making journey</button>
+      <button type="button" class="pdoorbtn" data-pdoor="history" aria-pressed="false" aria-label="Door 4: History and memory"><span class="n">4</span>History and memory</button>
+      <button type="button" class="pdoorbtn" data-pdoor="location" aria-pressed="false" aria-label="Door 5: Location"><span class="n">5</span>Location</button>
+      <button type="button" class="pdoorbtn" data-pdoor="reality" aria-pressed="false" aria-label="Door 6: The sculpture in reality"><span class="n">6</span>The sculpture in reality</button>
+    </div>
+    <div class="pdoorgird">
+      <article class="pdoortextblock active" data-block="artist">
+        <h3><span class="n">1</span>The artist and designer</h3>
+        <p>The artist's name and the date this sculpture was made do not appear on this page until they are documented. The artist and year of making will be completed from Municipality records in the inventory workshop. This marker points to the handlebar of the sculpture as it appears in the real photo.</p>
+      </article>
+      <article class="pdoortextblock" data-block="idea">
+        <h3><span class="n">2</span>The idea and inspiration</h3>
+        <p>The idea behind the sculpture will be completed from Municipality records in the inventory workshop. What the real photo shows is a giant bicycle frame made of metal tubes and two wheels. This marker points to the top tube of the frame.</p>
+      </article>
+      <article class="pdoortextblock" data-block="journey">
+        <h3><span class="n">3</span>The making journey</h3>
+        <p>The journey of this sculpture, from design and making to installation at its site, will be completed from Municipality records in the inventory workshop. This marker points to the chainring and pedal point in the middle of the frame.</p>
+      </article>
+      <article class="pdoortextblock" data-block="history">
+        <h3><span class="n">4</span>History and memory</h3>
+        <p>The history of the sculpture and its place in the memory of the city will be completed from Municipality records in the inventory workshop. This marker points to the rear rack above the back wheel, a fixed part of the frame in the real photo.</p>
+      </article>
+      <article class="pdoortextblock" data-block="location">
+        <h3><span class="n">5</span>Location</h3>
+        <p>The sculpture stands on the Jeddah Corniche. The exact approved location will be recorded with the Municipality in the inventory workshop. This marker points to the front of the sculpture base.</p>
+      </article>
+      <article class="pdoortextblock" data-block="reality">
+        <h3><span class="n">6</span>The sculpture in reality</h3>
+        <p>The film of the sculpture at its site belongs to this page, and will be produced after the scope is approved and filming permits are issued. This marker points to the front wheel hub.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="block ourwork" id="ourwork">
   <div class="wrap">
     <p class="k2">From our work</p>
@@ -158,6 +213,22 @@
     <p class="honesty">A preliminary demo page for presentation purposes. It is not a finished product. Final content and data are subject to Jeddah Municipality approval.</p>
   </div>
 </footer>
+
+<div class="presentbar">
+  <button type="button" class="pbbtn" id="pbHome" aria-label="Home"><svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20h-6v-6h-6v6H3z"/></svg></button>
+  <button type="button" class="pbbtn" id="pbPrev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 8 12l6.5 7"/></svg></button>
+  <div class="pbthumbs" role="group">
+    <button type="button" class="pbthumb active" data-slide="0"><img src="/jeddah-city-of-arts/assets/hero-corniche.webp" alt="" width="112" height="72" loading="lazy" decoding="async"><span>Home</span></button>
+    <button type="button" class="pbthumb" data-slide="1"><img src="/jeddah-city-of-arts/assets/cycle-side-reference.jpg" alt="" width="112" height="72" loading="lazy" decoding="async"><span>Map</span></button>
+    <button type="button" class="pbthumb" data-slide="2"><img src="/jeddah-city-of-arts/assets/video/cycle-film-poster.webp" alt="" width="112" height="72" loading="lazy" decoding="async"><span>Sculptures</span></button>
+    <button type="button" class="pbthumb" data-slide="3"><img src="/jeddah-city-of-arts/assets/kufi-real.webp" alt="" width="112" height="72" loading="lazy" decoding="async"><span>4</span></button>
+    <button type="button" class="pbthumb" data-slide="4"><img src="/jeddah-city-of-arts/assets/mwl-unit.webp" alt="" width="112" height="72" loading="lazy" decoding="async"><span>Our story</span></button>
+    <button type="button" class="pbthumb" data-slide="5"><img src="/jeddah-city-of-arts/assets/cycle-real.webp" alt="" width="112" height="72" loading="lazy" decoding="async"><span>Contact</span></button>
+  </div>
+  <button type="button" class="pbbtn" id="pbNext" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5 16 12l-6.5 7"/></svg></button>
+  <button type="button" class="pbbtn" id="pbFull" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+  <button type="button" class="pbexit" id="pbExit">Exit presentation</button>
+</div>
 
 <script src="/jeddah-city-of-arts/script.js"></script>
 </body>
